@@ -61,6 +61,10 @@ The first time, Porto prepares the game's shaders for your graphics card. This t
 
 If the game closes the first time the world loads, open it again.
 
+## What Porto does differently
+
+Porto is a fork of larp, with its own launcher. [DIFFERENCES.md](DIFFERENCES.md) lists what it does that larp does not, in plain words.
+
 ## Settings
 
 Porto chooses the first settings for your PC's hardware. You can change the main ones in the launcher, under **Settings**. **Best for this PC** goes back to the choice made for your hardware.
