@@ -9,10 +9,12 @@ This page lists only the differences, compared with **larp 1.3.1**. The people b
 | [Launcher](#a-launcher) | Set-up, Play, settings and logs in one window | 0.1.0 | Yes |
 | [First settings](#first-settings-before-the-first-start) | Chosen for your PC before the game opens | 0.1.0 | Yes |
 | [Updates](#updates-in-the-launcher) | Found by the launcher, installed when you press Update | 0.1.0 | Yes |
-| [Old shaders cleared](#old-shaders-are-cleared) | Frees the space of shaders no version uses any more | 0.1.1 (coming) | Yes |
+| [Old shaders cleared](#old-shaders-are-cleared) | Frees the space of shaders no version uses any more | 0.1.1 | Yes |
 | [First entry on AMD](#first-entry-into-the-world-on-amd) | A step that avoids one way the card can stop | 0.1.0 | Yes, AMD only |
 | [Second data cache](#a-second-cache-of-unpacked-data) | Keeps more unpacked game data on the disk | 0.1.0 | Yes |
 | [Less processor work per frame](#less-processor-work-per-frame) | Six optimizations from a larp pull request that was not merged | 0.1.0 | Yes |
+| [Saves on a hard disk](#saves-on-a-hard-disk) | The game does not wait for the disk to write a save | 0.1.1 | Yes, hard disks only |
+| [Small cards](#small-cards) | A fix larp made after 1.3.1, brought early | 0.1.1 | Yes, cards under 10 GB |
 | [Frame generation timing](#timing-of-generated-frames) | Every generated frame waits for its own moment | 0.1.0 | Yes |
 | [FPS limit](#the-fps-limit-counts-generated-frames) | Counts generated frames too | 0.1.0 | Yes |
 | [Fast turns and fast driving](#fast-turns-and-fast-driving) | Skips generated frames that would smear | 0.1.0 | No |
@@ -28,7 +30,7 @@ This page lists only the differences, compared with **larp 1.3.1**. The people b
 
 You choose the game's folder in a window and press Play. larp is a folder with command files, and you set it up with them.
 
-The launcher can copy the saves of an earlier larp and use its cache where it is. On NVIDIA cards, the set-up also makes the one driver change the game needs, and Windows asks you first. In larp you start that change yourself. **Save logs** makes one file small enough for Discord. larp makes a similar file with a command.
+The launcher can copy the saves of an earlier larp. Porto always makes its own cache: from 0.1.1 it no longer uses another program's. On NVIDIA cards, the set-up also makes the one driver change the game needs, and Windows asks you first. In larp you start that change yourself. **Save logs** makes one file small enough for Discord. larp makes a similar file with a command.
 
 ### First settings before the first start
 
@@ -40,7 +42,7 @@ The launcher looks for a new version when it opens, and checks the size and SHA-
 
 ### Old shaders are cleared
 
-*Coming in 0.1.1.* When a version translates shaders in a new way, the old ones are of no more use. The launcher deletes them. larp leaves them on the disk.
+*From 0.1.1.* When a version translates shaders in a new way, the old ones are of no more use. The launcher deletes them. larp leaves them on the disk.
 
 ## Stability and performance
 
@@ -58,13 +60,21 @@ larp keeps one kind of unpacked game data on the disk. Porto also keeps a second
 
 On one PC (RX 9060 XT, Ryzen 7 5700X), getting from the start to the world took 40.7 to 42.2 seconds with it and 46.3 to 51.5 without. On a second PC the difference was within noise. The frame rate did not change on either. These runs were on an older larp base.
 
-It took 9 to 11 GB in our tests, and the first load fills it. Each of the two caches stops at 32 GB; larp's may grow to 256 GB. From 0.1.1, the second one also stops when the drive has less than 10 GB free, as larp's does.
+It took 9 to 11 GB in our tests, and the first load fills it. From 0.1.1 it writes slowly while you play, takes 16 GB at most, and stops when the drive has less than 15 GB free. larp's own cache may grow to 256 GB in larp, and stops at 32 GB in Porto.
 
 ### Less processor work per frame
 
 These are six optimizations by [kirksw](https://github.com/kirksw), from [larpcity/larp#424](https://github.com/larpcity/larp/pull/424). larp closed it without merging it, and 1.3.1 has its own version of one part.
 
 On an RX 9060 XT at 1440p, the time to prepare each frame went from 3.7 to 2.5 ms. **The frame rate did not change beyond noise.** This was measured on larp 1.1.6, and not again since.
+
+### Saves on a hard disk
+
+The game writes its autosave about once a minute and waits for it. On a hard disk that was a freeze of 0.2 to 0.35 seconds each time. Porto keeps the save in memory and writes it on a thread of its own, in order, with the same care for a write that fails. In a 5-minute test on a hard disk there were 3 such freezes without it and none with it. SSDs did not have the problem, and nothing changes there.
+
+### Small cards
+
+On cards under 10 GB the game ran out of its texture memory: roads, faces and lights went missing, and on one RTX 3050 6 GB it closed seconds after the world loaded. larp fixed this after 1.3.1, and Porto brings the fix early, for these cards only. It can cost some frame rate: on another RTX 3050 the median went from 22 to 19 FPS. This line leaves when Porto moves to a larp version with the fix.
 
 ## Frame generation
 
@@ -124,7 +134,7 @@ Porto's version number is its own:
 | Porto | Stands on |
 |---|---|
 | 0.1.0 beta | larp 1.3.0 |
-| 0.1.1 (coming) | larp 1.3.1 |
+| 0.1.1 beta | larp 1.3.1 |
 
 ## How this file is kept
 
