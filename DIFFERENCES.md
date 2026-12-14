@@ -15,6 +15,12 @@ This page lists only the differences, compared with **larp 1.3.1**. The people b
 | [Less processor work per frame](#less-processor-work-per-frame) | Six optimizations from a larp pull request that was not merged | 0.1.0 | Yes |
 | [Saves on a hard disk](#saves-on-a-hard-disk) | The game does not wait for the disk to write a save | 0.1.1 | Yes, hard disks only |
 | [Small cards](#small-cards) | A fix larp made after 1.3.1, brought early | 0.1.1 | Yes, cards under 10 GB |
+| [Autosaves on small cards](#autosaves-on-small-cards) | The card's memory and the PC's are counted apart | 0.1.2 | Yes, cards under 10 GB |
+| [Room for a load](#room-for-a-load-on-small-cards) | The game no longer closes when a load needs more memory | 0.1.2 | Yes, cards under 10 GB |
+| [Fewer freezes on new effects](#fewer-freezes-on-new-effects) | The game does not wait for most new effects to get ready | 0.1.2 | Yes, with a switch in F10 |
+| [Intel processors](#intel-processors) | The instructions they lack are replaced once | 0.1.2 | Yes, where they are missing |
+| [A game file that cannot be opened](#a-game-file-that-cannot-be-opened) | Said at the start, by name | 0.1.2 | Yes |
+| [When the card stops](#when-the-card-stops) | The log says where the card stood | 0.1.2 | Yes |
 | [Frame generation timing](#timing-of-generated-frames) | Every generated frame waits for its own moment | 0.1.0 | Yes |
 | [FPS limit](#the-fps-limit-counts-generated-frames) | Counts generated frames too | 0.1.0 | Yes |
 | [Fast turns and fast driving](#fast-turns-and-fast-driving) | Skips generated frames that would smear | 0.1.0 | No |
@@ -76,6 +82,44 @@ The game writes its autosave about once a minute and waits for it. On a hard dis
 
 On cards under 10 GB the game ran out of its texture memory: roads, faces and lights went missing, and on one RTX 3050 6 GB it closed seconds after the world loaded. larp fixed this after 1.3.1, and Porto brings the fix early, for these cards only. It can cost some frame rate: on another RTX 3050 the median went from 22 to 19 FPS. This line leaves when Porto moves to a larp version with the fix.
 
+### Autosaves on small cards
+
+*From 0.1.2.* The game keeps one sum of its streamed memory, as on the console, where the card's memory and the PC's are one. On a PC about a third of it is in the PC's memory only, yet the lower limit for small cards counted it as the card's. With little room left, an autosave could wait and then be skipped without a word.
+
+Porto now counts the two apart, each against a limit of its own: the card's is 1,600 MB, in place of one limit of 2,400 MB of which about 1,590 MB were on the card. On a laptop RTX 3060 6 GB, there were 3 autosaves in 4 minutes with it and none without. On that laptop, whether it costs frame rate is not proven yet. If an autosave is ever skipped, the log now says so.
+
+A limit you set by hand, and cards of 10 GB and more, stay as they were.
+
+### Room for a load on small cards
+
+*From 0.1.2.* In a loading pause the game needs a set of things in memory at once. On a small card the lowered limit could not hold them, and the game closed itself, after hours of play or in some missions. Porto now raises the limit for that wait, never past the game's own, and brings it back down 5 seconds after.
+
+On a laptop RTX 3060 6 GB with the limit made small on purpose, the world loaded in none of 2 starts without it and in 4 of 5 with it. It has not been shown in normal play. While the limit is up, a 6 GB card can go past its memory, with slow frames for some seconds.
+
+### Fewer freezes on new effects
+
+*From 0.1.2.* The first time something new is drawn, such as an effect, the card has to get it ready, and larp waits for that: a freeze. Porto draws the frame without it and shows it once it is ready, so something may appear a moment late. Some things still wait, because leaving them out would look wrong, so some freezes remain, on hair and some lights for example.
+
+With the preparation made 300 ms slower on purpose, 99% of frames took less than 99 ms on a street, against 360 ms without it, and less than 65 ms on a balcony, against 319. That is not normal play, and a real first session has not been measured. In one warm run each, the frame rate was the same: 25.5 FPS off, 25.9 on.
+
+If you notice things appearing late, turn off **Fewer freezes on new effects** on the Porto page of F10. It takes effect at the next start.
+
+### Intel processors
+
+*From 0.1.2.* The game uses some processor instructions that Intel processors do not have. larp 1.3.1 stands in for each of them every time it runs. Porto replaces each place once, the first time, so the game then runs it without help.
+
+The first part, for the waiting instructions, is larp's own change ([larpcity/larp#4581](https://github.com/larpcity/larp/pull/4581)), made after 1.3.1 and brought early; it leaves this page when Porto moves to a larp version with it. The second part, for one more instruction, comes from a larp pull request still open ([larpcity/larp#2289](https://github.com/larpcity/larp/pull/2289)).
+
+On an i7-11800H, the times the game stopped for a missing instruction went from 22,000 to 29,000 a second to 900 to 2,100. How much faster the game gets is not proven: between nothing and 7% there. Processors that have the instructions, such as every Ryzen, are not changed.
+
+### A game file that cannot be opened
+
+*From 0.1.2.* When Windows does not let a game file be opened, for example while an antivirus checks it, larp skips it without a word, and the game can crash later. Porto tries again for about 3 seconds, then stops at the start and says which file and Windows' own error. A file that is not there gets a warning with its path.
+
+### When the card stops
+
+*From 0.1.2.* When the card stops, or the game freezes for a long time, the log now says how far each of the card's queues had got and what the stopped one was working on. With `LARP_D3D12_DRED=1` it also says which of the game's memory a faulting address belongs to. It fixes nothing by itself: it is there for the AMD cards that still stop, so that the next log tells us more. Please send those logs.
+
 ## Frame generation
 
 The generators are larp's. Porto changes when their frames are shown.
@@ -135,6 +179,7 @@ Porto's version number is its own:
 |---|---|
 | 0.1.0 beta | larp 1.3.0 |
 | 0.1.1 beta | larp 1.3.1 |
+| 0.1.2 beta | larp 1.3.1 |
 
 ## How this file is kept
 
