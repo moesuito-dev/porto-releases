@@ -54,16 +54,16 @@ Compare the result with the SHA-256 on the release's page. If they differ, delet
 ## First start
 
 1. Open the launcher and choose the folder of your copy of the game.
-2. If you already used larp, the launcher finds it and offers to copy your saves and to use its cache where it is. Keep the larp folder if you do.
+2. If you have an earlier compatible install, the launcher finds it and offers to copy your saves. Porto makes a cache of its own.
 3. Press **Start**, then **Play**.
 
 The first time, Porto prepares the game's shaders for your graphics card. This takes from 15 minutes to a little over an hour, depending on your PC. It happens once, and again after a graphics driver or Porto update.
 
 If the game closes the first time the world loads, open it again.
 
-## What Porto does differently
+## What Porto does
 
-Porto is a fork of larp, with its own launcher. [DIFFERENCES.md](DIFFERENCES.md) lists what it does that larp does not, in plain words.
+[DIFFERENCES.md](DIFFERENCES.md) lists, in plain words, what Porto adds to the free software it builds on, and what each part gives you.
 
 ## Settings
 
@@ -103,23 +103,7 @@ A new version is installed only when you press **Update**.
 
 ## Credits
 
-Porto exists because of the work of many people. Thank you all.
-
-### larp
-
-Porto is built on [larp](https://github.com/larpcity/larp) v1.3.0 (LarpCity), by [gamingwithhomie](https://github.com/gamingwithhomie) and contributors, under GPL-3.0-or-later. Most of the game layer is their work.
-
-The people larp thanks in its own credits: [860776819](https://github.com/860776819), [ambrosia-works](https://github.com/ambrosia-works), [az1111mb](https://github.com/az1111mb), [Bud-Open](https://github.com/Bud-Open), [cadae](https://github.com/cadae), [compl3xity1337](https://github.com/compl3xity1337), [DriifterSelf](https://github.com/DriifterSelf), [Dyll-Dot](https://github.com/Dyll-Dot), [erdtreefaithful](https://github.com/erdtreefaithful), [ExzoTikStyle](https://github.com/ExzoTikStyle), [greedtv92](https://github.com/greedtv92), [H-Bole](https://github.com/H-Bole), [HolyRoses](https://github.com/HolyRoses), [IndianStalker](https://github.com/IndianStalker), [iws322112](https://github.com/iws322112), [kadiratesdev](https://github.com/kadiratesdev), [Kal0s-design](https://github.com/Kal0s-design), [Kassadd](https://github.com/Kassadd), [kirksw](https://github.com/kirksw), [Lakanya](https://github.com/Lakanya), [Logan1h](https://github.com/Logan1h), [Logard0](https://github.com/Logard0), [Lynat1k](https://github.com/Lynat1k), [Magn-coder](https://github.com/Magn-coder), [mikakod](https://github.com/mikakod), [Omnicrash](https://github.com/Omnicrash), [owsware](https://github.com/owsware), [prikhi](https://github.com/prikhi), [r32601366](https://github.com/r32601366), [rtho782](https://github.com/rtho782), [Sans0001010](https://github.com/Sans0001010), [SheppardX](https://github.com/SheppardX), [Skilletz-ttv](https://github.com/Skilletz-ttv), [smacket-dev](https://github.com/smacket-dev), [snakeed](https://github.com/snakeed), [Spo7ty](https://github.com/Spo7ty), [SteamEngineAmur](https://github.com/SteamEngineAmur), [talfour](https://github.com/talfour), [unluckiestly](https://github.com/unluckiestly), [vanya890](https://github.com/vanya890), [weidana678-star](https://github.com/weidana678-star), [Wraithstalker90](https://github.com/Wraithstalker90), [yyc160](https://github.com/yyc160), [ZerefDragnee1l](https://github.com/ZerefDragnee1l), Mitto, NotPecunia and Xinsys. Many more are on [larp's list of contributors](https://github.com/larpcity/larp/graphs/contributors).
-
-### The projects larp comes from
-
-- **CNF's larp**, the original base of larp, by CNF. GPL-3.0-or-later.
-- **VIctory**, by Marvisak and contributors. GPL-3.0-or-later.
-- **[Darner](https://github.com/tyr0nsur/Darner)**, by [tyr0nsur](https://github.com/tyr0nsur) and contributors. GPL-3.0-or-later.
-- **FoxHound**, a fork of VIctory, by its authors and contributors.
-- **Other forks of VIctory** that larp's code names: VIctory-xmem (lobomfz), victory-8gb (CuteBooty), ReVIctory (staticman256), VIctory-RTX, longroad and DexNom's work.
-- **Forks of larp** that larp credits: larp-amd ([iceboerg00](https://github.com/iceboerg00) and [Bov3rs](https://github.com/Bov3rs)), VIda-LARP ([Zelbrad](https://github.com/Zelbrad)) and larp-amd-linux ([StormicK](https://github.com/StormicK) and [MrStuffnStuff](https://github.com/MrStuffnStuff)).
-- **XCL**, by ivall and contributors, which larp used as a reference for behaviour. GPL-2.0-only.
+Porto builds on free software by other people, under GPL-3.0-or-later. Most of the layer that runs the game is their work, not ours. `NOTICE.txt` and the `licenses` folder in every download name it, with the other software inside and the licences. Thank you all.
 
 ### Porto's contributors
 
@@ -133,12 +117,13 @@ Everyone who wrote, tested, measured or reported something for Porto, in alphabe
 - [CXX-Qt](https://github.com/KDAB/cxx-qt), by KDAB. MIT or Apache-2.0.
 - [NVIDIA DLSS](https://github.com/NVIDIA/DLSS), by NVIDIA Corporation. NVIDIA RTX SDKs License.
 - [AMD FSR](https://gpuopen.com/fidelityfx-superresolution/), by Advanced Micro Devices. MIT.
+- [SDL 3](https://www.libsdl.org), by Sam Lantinga and contributors, for game controllers, with the button layouts of [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB). zlib.
 - [DirectX 12 Agility SDK](https://devblogs.microsoft.com/directx/directx12agility/), by Microsoft, under Microsoft's licence.
 - [Inno Setup](https://jrsoftware.org/isinfo.php), by Jordan Russell and Martijn Laan, which makes the installer.
 
 ## Licence
 
-Porto is licensed under the [GNU General Public License, version 3 or later](https://www.gnu.org/licenses/gpl-3.0.html), as larp is. The third-party files above keep their own licences.
+Porto is licensed under the [GNU General Public License, version 3 or later](https://www.gnu.org/licenses/gpl-3.0.html), as the software it builds on is. The third-party files above keep their own licences.
 
 The source code of each release is given to anyone who asks for it on our [Discord](https://discord.gg/moesuito).
 
