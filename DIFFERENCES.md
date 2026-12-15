@@ -21,6 +21,11 @@ This page lists only the differences, compared with **larp 1.3.1**. The people b
 | [Intel processors](#intel-processors) | The instructions they lack are replaced once | 0.1.2 | Yes, where they are missing |
 | [A game file that cannot be opened](#a-game-file-that-cannot-be-opened) | Said at the start, by name | 0.1.2 | Yes |
 | [When the card stops](#when-the-card-stops) | The log says where the card stood | 0.1.2 | Yes |
+| [A record of failures](#a-record-of-failures) | A small file says what the card was doing when something failed | 0.1.3 | Yes |
+| [Ray-tracing memory](#ray-tracing-memory-is-held-longer) | Not given back while the card may still need it | 0.1.3 | Yes |
+| [Freed buffers](#freed-buffers) | A fix larp made after 1.3.1, brought early | 0.1.3 | Yes |
+| [Controllers](#controllers-side-by-side) | Every kind of controller read at the same time, each one once | 0.1.3 | Yes |
+| [V-Sync](#v-sync) | One option that fits your display and your FPS limit | 0.1.3 | No |
 | [Frame generation timing](#timing-of-generated-frames) | Every generated frame waits for its own moment | 0.1.0 | Yes |
 | [FPS limit](#the-fps-limit-counts-generated-frames) | Counts generated frames too | 0.1.0 | Yes |
 | [Fast turns and fast driving](#fast-turns-and-fast-driving) | Skips generated frames that would smear | 0.1.0 | No |
@@ -112,6 +117,8 @@ The first part, for the waiting instructions, is larp's own change ([larpcity/la
 
 On an i7-11800H, the times the game stopped for a missing instruction went from 22,000 to 29,000 a second to 900 to 2,100. How much faster the game gets is not proven: between nothing and 7% there. Processors that have the instructions, such as every Ryzen, are not changed.
 
+*From 0.1.3,* the second part changes only the game's own code. Before, it could also change a place outside it. A place it has to leave alone is remembered, so Porto does not look at it again each time. This is by [LightzzN0C0DE](https://github.com/LightzzN0C0DE).
+
 ### A game file that cannot be opened
 
 *From 0.1.2.* When Windows does not let a game file be opened, for example while an antivirus checks it, larp skips it without a word, and the game can crash later. Porto tries again for about 3 seconds, then stops at the start and says which file and Windows' own error. A file that is not there gets a warning with its path.
@@ -119,6 +126,44 @@ On an i7-11800H, the times the game stopped for a missing instruction went from 
 ### When the card stops
 
 *From 0.1.2.* When the card stops, or the game freezes for a long time, the log now says how far each of the card's queues had got and what the stopped one was working on. With `LARP_D3D12_DRED=1` it also says which of the game's memory a faulting address belongs to. It fixes nothing by itself: it is there for the AMD cards that still stop, so that the next log tells us more. Please send those logs.
+
+### A record of failures
+
+*From 0.1.3.* Porto keeps the last seconds of what it sent to the card in memory, 3 MB of it. When the card stops, the game freezes or it crashes, Porto writes that to a small file beside the log. At a later start the launcher adds what Windows recorded around that time, such as a driver that was reset.
+
+The file has numbers, the names of your card and its driver, and Porto's version: nothing personal, and nothing of the game's. Nothing leaves your PC by itself. The file goes in the ZIP that **Save logs** makes, and you choose to send it. It fixes nothing: it lets us see the cause the first time, without asking you to make it happen again. A PC that turns itself off leaves no such file, only what Windows recorded.
+
+### Ray-tracing memory is held longer
+
+*From 0.1.3.* larp counts on the game to give ray-tracing memory back only once the card is done with it. We counted, and the game breaks that rule: 569 to 597 times a run on an RX 9060 XT, all as the world appears. Porto now keeps that memory until the card has finished.
+
+We have not shown that this is why some AMD cards stop, so that may still happen. On the RX 9060 XT at 4K, the frame rate did not change beyond noise: 31.6 and 31.4 FPS with it, 30.5 and 31.6 without.
+
+### Freed buffers
+
+*From 0.1.3.* When the game freed a buffer, larp could clear its entry in the card's list while the card was still using it. larp fixed this after 1.3.1 ([larpcity/larp#6652](https://github.com/larpcity/larp/pull/6652), by aptenstudio), and Porto brings the fix early. As above, we have not shown that it is why some cards stop. This line leaves when Porto moves to a larp version with the fix.
+
+## Controllers and display
+
+### Controllers side by side
+
+*From 0.1.3.* larp reads Xbox and PlayStation controllers by itself, and others through a library called SDL. Once SDL is there, larp uses it alone, and a DualSense loses its adaptive triggers, light bar and touchpad. Porto comes with SDL and uses all three ways at once:
+
+- Xbox controllers, and any in Xbox mode, as before;
+- DualSense, DualSense Edge and DualShock 4, with all they have;
+- the others, such as Switch Pro, 8BitDo in its other modes and generic ones, through SDL.
+
+Each controller reaches the game once. If a program such as DS4Windows, BetterJoy or Steam Input imitates an Xbox controller, only that one is used while it is connected. Porto also changes how a DualSense rumbles, so that its finer vibration can work and newer ones do not always rumble at full strength.
+
+**We have not yet tried this on physical PlayStation, Switch or generic controllers.** Please tell us how yours does.
+
+### V-Sync
+
+*From 0.1.3.* An option in the launcher and on the Porto page of F10, off by default. It stops the picture from tearing. From your display's refresh rate and the FPS limit, Porto works out how many refreshes each picture stays: with a limit of 30, that is 2 on a 60 Hz display and 4 on a 120 Hz one. larp's "Sync interval" setting does not do this: it only changes the frame rate, and only without a limit.
+
+The pace is even while your PC reaches the limit and the limit divides the refresh. F10 tells you when it does not, and which limits do. On a 60 Hz laptop, in the game's menu with a limit of 30, every picture stayed exactly 2 refreshes. A street held at 30 has not been measured.
+
+Controls answer a little later: in that menu a picture took about 7 ms to reach the screen, against 1.5 to 3 ms without it. It does not work with NVIDIA Streamline's frame generation. It is built on work by [GabrielAndrade419](https://github.com/GabrielAndrade419).
 
 ## Frame generation
 
@@ -180,6 +225,7 @@ Porto's version number is its own:
 | 0.1.0 beta | larp 1.3.0 |
 | 0.1.1 beta | larp 1.3.1 |
 | 0.1.2 beta | larp 1.3.1 |
+| 0.1.3 beta | larp 1.3.1 |
 
 ## How this file is kept
 
