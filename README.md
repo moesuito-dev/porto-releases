@@ -7,7 +7,7 @@
 
 # Porto
 
-Porto is a compatibility layer and launcher for Windows that runs your own copy of a console game on your PC. It is a private proof of concept, in beta.
+Porto is a compatibility layer and launcher for Windows. It translates what one Xbox Series game, from your own copy, asks of the console into what your PC understands. It is a proof of concept, in beta.
 
 **[Download the latest release](../../releases)** | **[Discord](https://discord.gg/moesuito)**
 
@@ -127,4 +127,4 @@ Porto is licensed under the [GNU General Public License, version 3 or later](htt
 
 The source code of each release is given to anyone who asks for it on our [Discord](https://discord.gg/moesuito).
 
-Porto is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Microsoft.
+Porto is an independent project. It is not affiliated with or endorsed by the game's publisher or Microsoft.
