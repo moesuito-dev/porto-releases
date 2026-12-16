@@ -10,6 +10,7 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 | [First settings](#first-settings-before-the-first-start) | Chosen for your PC before the game opens | 0.1.0 | Yes |
 | [Updates](#updates-in-the-launcher) | Found by the launcher, installed when you press Update | 0.1.0 | Yes |
 | [Old shaders cleared](#old-shaders-are-cleared) | Frees the space of shaders no version uses any more | 0.1.1 | Yes |
+| [Skip the opening film](#skip-the-opening-film) | The game starts without its opening film | 0.1.4 | No |
 | [First entry on AMD](#first-entry-into-the-world-on-amd) | A step that avoids one way the card can stop | 0.1.0 | Yes, AMD only |
 | [Second data cache](#a-second-cache-of-unpacked-data) | Keeps more unpacked game data on the disk | 0.1.0 | Yes |
 | [Less processor work per frame](#less-processor-work-per-frame) | Six optimizations from the software Porto builds on | 0.1.0 | Yes |
@@ -26,6 +27,9 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 | [Freed buffers](#freed-buffers) | What the card is still using is not cleared | 0.1.3 | Yes |
 | [Controllers](#controllers-side-by-side) | Every kind of controller read at the same time, each one once | 0.1.3 | Yes |
 | [V-Sync](#v-sync) | One option that fits your display and your FPS limit | 0.1.3 | No |
+| [DLSS frame generation](#dlss-frame-generation-on-nvidia) | NVIDIA's own generator on RTX 40 and 50, and on RTX 30 through DLSS INT8 | 0.1.4 | Yes, NVIDIA only, when frame generation is on |
+| [AMD's pacing on RX 9000](#fsr-frame-generation-paced-by-amd-on-rx-9000) | FSR 4 frame generation shown and paced by AMD's driver | 0.1.4 | Yes, RX 9000 only |
+| [Intel XeSS](#intel-xess) | XeSS upscaling and XeSS frame generation, on any card that runs them | 0.1.4 | No, a choice |
 | [Frame generation timing](#timing-of-generated-frames) | Every generated frame waits for its own moment | 0.1.0 | Yes |
 | [FPS limit](#the-fps-limit-counts-generated-frames) | Counts generated frames too | 0.1.0 | Yes |
 | [Fast turns and fast driving](#fast-turns-and-fast-driving) | Skips generated frames that would smear | 0.1.0 | No |
@@ -33,7 +37,7 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 | [Mods](#mods-are-off) | Not loaded unless you ask | 0.1.0 | Yes |
 | [Porto page in F10](#the-porto-page-in-f10) | Porto's own options in one place | 0.1.0 | Yes |
 | [Performance panel size](#the-performance-panels-size) | The larger F9 panel can be resized too | 0.1.0 | Only if you change the size |
-| [Native rendering](#native-rendering-experimental) | Part of the frame drawn by Porto's own code | 0.1.0 | No, experimental |
+| [Native rendering](#native-rendering-experimental) | Part of the frame drawn by Porto's own code | 0.1.0 | No, a work in progress |
 
 ## Launcher and set-up
 
@@ -54,6 +58,10 @@ The launcher looks for a new version when it opens, and checks the size and SHA-
 ### Old shaders are cleared
 
 *From 0.1.1.* When a version translates shaders in a new way, the old ones are of no more use. The launcher deletes them.
+
+### Skip the opening film
+
+*From 0.1.4.* An option in the launcher's Settings, off by default. When it is on, the game starts without its opening film. Other videos still play.
 
 ## Stability and performance
 
@@ -167,7 +175,25 @@ Controls answer a little later: in that menu a picture took about 7 ms to reach 
 
 ## Frame generation
 
-The generators are not ours: they come with the software Porto builds on. Porto changes when their frames are shown.
+The generators are not ours. FSR's comes with the software Porto builds on; DLSS's and XeSS's are NVIDIA's and Intel's, and Porto connects them to the game, in part with code from other free software. Porto also changes when their frames are shown.
+
+### DLSS frame generation on NVIDIA
+
+*From 0.1.4.* On RTX 40 and 50 cards, Porto uses NVIDIA's own frame generation, through NVIDIA Streamline, with more than one generated frame per picture where the card allows it. NVIDIA leaves RTX 30 cards out; on them it runs through DLSS INT8, which comes in the package. On RTX 20 cards it has not been tried.
+
+It is chosen by itself when frame generation is on as the game starts. If you turn frame generation on in F10 while playing, Porto asks you to restart the game once. Other cards keep FSR frame generation. You can turn it off in F10, Frames, Generation.
+
+**It is new and we have tried it on few cards.** Please tell us how yours does.
+
+### FSR frame generation paced by AMD on RX 9000
+
+*From 0.1.4.* With FSR 4 frame generation, AMD's own swap chain and driver now show and pace the generated frames, instead of Porto's timing below. This needs a card for which AMD offers FSR 4 frame generation: today, the RX 9000 series. Older AMD cards keep the pacing they had.
+
+On an RX 9060 XT, in a first comparison, the slowest 1% of frames went from 26.9 to 21.4 ms. It is on by itself; F10, Frames, Generation lets you go back to Porto's pacing, at the next start.
+
+### Intel XeSS
+
+*From 0.1.4.* XeSS upscaling and XeSS frame generation are choices in the launcher and in F10, on any card that runs them. Intel's files come in the package. Neither is picked by itself. XeSS frame generation chosen while playing takes effect at the next start. This work is by [PedroHRamos](https://github.com/PedroHRamos) and [LightzzN0C0DE](https://github.com/LightzzN0C0DE), in part from other free software.
 
 ### Timing of generated frames
 
@@ -205,15 +231,17 @@ The panel size setting changes the larger F9 panel too, not only the small one.
 
 ## Native rendering, experimental
 
+*From 0.1.4,* its switch in the launcher says WIP instead of BETA, because it is still being built.
+
 The game's graphics commands go through a translation, which is from the software Porto builds on. With **Native render** on, Porto sends part of them to the card with its own code. Each part went in only after the calls we sampled gave the same result as the translation's, byte for byte.
 
 **It is not faster today.** On an RX 9060 XT, in single runs, it handled 30 to 41% of the drawing commands. The frame rate went from no clear change with Series X quality to about 6% lower with Series S quality. Turn it on only if you are curious.
 
 ## What is not ours
 
-Almost everything else comes from the software Porto builds on, and is the work of its authors: running the game, the shaders, ray tracing, the upscalers and frame generators, sound, most of the controls, saves and most of the F10 menu. `NOTICE.txt` in every download names it.
+Almost everything else comes from the software Porto builds on, and is the work of its authors: running the game, the shaders, ray tracing, the upscalers and frame generators, sound, most of the controls, saves and most of the F10 menu. `NOTICE.txt` in every download names it, and from 0.1.4 `CREDITS.txt` names everyone whose work is in Porto.
 
-Porto has one Windows build for every card, and no build for Linux. It does not look for MFG Unlocker or OptiScaler by itself.
+Porto has one Windows build for every card, and no build for Linux. It does not look for OptiScaler by itself, and uses MFG Unlocker only if you place it in its folder yourself.
 
 ## How this file is kept
 
