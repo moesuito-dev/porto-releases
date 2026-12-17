@@ -69,7 +69,9 @@ If the game closes the first time the world loads, open it again.
 
 Porto chooses the first settings for your PC's hardware. You can change the main ones in the launcher, under **Settings**. **Best for this PC** goes back to the choice made for your hardware.
 
-In the game, press **F10** to see all the settings.
+**Settings, Experimental** holds features that are not proven yet. They are off until you turn them on, and the launcher offers them once after an update. If you try them, please send us your logs afterwards.
+
+In the game, press **F10** to see all the settings. Upscaling is DLSS, FSR or XeSS, chosen in the launcher or in F10.
 
 ## Updates
 
@@ -95,6 +97,7 @@ A new version is installed only when you press **Update**.
 - The first start is long, because of the shaders.
 - On some AMD cards, the game may close the first time you enter the world. Open it again.
 - Cards with 8 GB of video memory run with their memory full.
+- On 16 GB PCs, the first start may close and reopen the game once, by itself, to give memory back. This is new in 0.1.5 and not tested on a real 16 GB PC yet.
 
 ## Help
 

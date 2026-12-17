@@ -10,6 +10,8 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 | [First settings](#first-settings-before-the-first-start) | Chosen for your PC before the game opens | 0.1.0 | Yes |
 | [Updates](#updates-in-the-launcher) | Found by the launcher, installed when you press Update | 0.1.0 | Yes |
 | [Old shaders cleared](#old-shaders-are-cleared) | Frees the space of shaders no version uses any more | 0.1.1 | Yes |
+| [New card or new PC](#new-card-or-new-pc) | The launcher offers the best settings again when your hardware changed | 0.1.5 | Yes |
+| [Next-start options](#options-for-the-next-start-in-the-launcher) | Language, HDR, the weather fix, streaming and more, in the launcher | 0.1.5 | Yes |
 | [Skip the opening film](#skip-the-opening-film) | The game starts without its opening film | 0.1.4 | No |
 | [First entry on AMD](#first-entry-into-the-world-on-amd) | A step that avoids one way the card can stop | 0.1.0 | Yes, AMD only |
 | [Second data cache](#a-second-cache-of-unpacked-data) | Keeps more unpacked game data on the disk | 0.1.0 | Yes |
@@ -18,7 +20,9 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 | [Small cards](#small-cards) | Keeps textures from going missing for lack of memory | 0.1.1 | Yes, cards under 10 GB |
 | [Autosaves on small cards](#autosaves-on-small-cards) | The card's memory and the PC's are counted apart | 0.1.2 | Yes, cards under 10 GB |
 | [Room for a load](#room-for-a-load-on-small-cards) | The game no longer closes when a load needs more memory | 0.1.2 | Yes, cards under 10 GB |
-| [Fewer freezes on new effects](#fewer-freezes-on-new-effects) | The game does not wait for most new effects to get ready | 0.1.2 | Yes, with a switch in F10 |
+| [Fewer freezes on new effects](#fewer-freezes-on-new-effects) | The game does not wait for most new effects to get ready | 0.1.2 | No, since 0.1.5; in Experimental |
+| [One restart on 16 GB PCs](#one-restart-instead-of-a-crash-on-16-gb-pcs) | The game is reopened once, by itself, when memory is about to run out | 0.1.5 | Yes |
+| [Experimental menu](#the-experimental-menu) | Features that are in Porto but not proven yet, off until you turn them on | 0.1.5 | No |
 | [Intel processors](#intel-processors) | The instructions they lack are replaced once | 0.1.2 | Yes, where they are missing |
 | [A game file that cannot be opened](#a-game-file-that-cannot-be-opened) | Said at the start, by name | 0.1.2 | Yes |
 | [When the card stops](#when-the-card-stops) | The log says where the card stood | 0.1.2 | Yes |
@@ -30,12 +34,13 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 | [DLSS frame generation](#dlss-frame-generation-on-nvidia) | NVIDIA's own generator on RTX 40 and 50, and on RTX 30 through DLSS INT8 | 0.1.4 | Yes, NVIDIA only, when frame generation is on |
 | [AMD's pacing on RX 9000](#fsr-frame-generation-paced-by-amd-on-rx-9000) | FSR 4 frame generation shown and paced by AMD's driver | 0.1.4 | Yes, RX 9000 only |
 | [Intel XeSS](#intel-xess) | XeSS upscaling and XeSS frame generation, on any card that runs them | 0.1.4 | No, a choice |
+| [Interface on generated frames](#interface-on-generated-frames) | The HUD, map and menus reach the frame generator apart from the picture | 0.1.5 | Yes, DLSS and XeSS frame generation |
 | [Frame generation timing](#timing-of-generated-frames) | Every generated frame waits for its own moment | 0.1.0 | Yes |
 | [FPS limit](#the-fps-limit-counts-generated-frames) | Counts generated frames too | 0.1.0 | Yes |
-| [Fast turns and fast driving](#fast-turns-and-fast-driving) | Skips generated frames that would smear | 0.1.0 | No |
+| [Fast turns and fast driving](#fast-turns-and-fast-driving) | Skips generated frames that would smear | 0.1.0 | No, in Experimental since 0.1.5 |
 | [Tighter isolation](#tighter-isolation) | No HTTP at all, and the game never sees your PC's name | 0.1.0 | Yes |
 | [Mods](#mods-are-off) | Not loaded unless you ask | 0.1.0 | Yes |
-| [Porto page in F10](#the-porto-page-in-f10) | Porto's own options in one place | 0.1.0 | Yes |
+| [Porto page in F10](#the-porto-page-in-f10) | Porto's own options in one place, with the untested rows and developer controls removed | 0.1.0 | Yes |
 | [Performance panel size](#the-performance-panels-size) | The larger F9 panel can be resized too | 0.1.0 | Only if you change the size |
 | [Native rendering](#native-rendering-experimental) | Part of the frame drawn by Porto's own code | 0.1.0 | No, a work in progress |
 
@@ -58,6 +63,14 @@ The launcher looks for a new version when it opens, and checks the size and SHA-
 ### Old shaders are cleared
 
 *From 0.1.1.* When a version translates shaders in a new way, the old ones are of no more use. The launcher deletes them.
+
+### New card or new PC
+
+*From 0.1.5.* At every start the launcher notices if the graphics card, the memory or the processor changed, and offers **Best for this PC** again. Nothing changes unless you choose it.
+
+### Options for the next start in the launcher
+
+*From 0.1.5.* Language, HDR, the weather fix, streaming and card limits, DualSense, the performance panel and more are now in the launcher's Settings. They take effect at the next start.
 
 ### Skip the opening film
 
@@ -115,7 +128,23 @@ On a laptop RTX 3060 6 GB with the limit made small on purpose, the world loaded
 
 With the preparation made 300 ms slower on purpose, 99% of frames took less than 99 ms on a street, against 360 ms without it, and less than 65 ms on a balcony, against 319. That is not normal play, and a real first session has not been measured. In one warm run each, the frame rate was the same: 25.5 FPS off, 25.9 on.
 
-If you notice things appearing late, turn off **Fewer freezes on new effects** on the Porto page of F10. It takes effect at the next start.
+Since 0.1.5 it is off by default and is switched on in [Experimental](#the-experimental-menu). If you have it on and notice things appearing late, turn it off there. It takes effect at the next start.
+
+### One restart instead of a crash on 16 GB PCs
+
+*From 0.1.5.* When the first start prepares shaders for a long time and Windows is about to run out of memory for the game, Porto closes the game and opens it again once, by itself, to give the memory back, and then goes on. The launcher also tells you when Windows' page file is too small for the game, and what to change; it changes nothing in Windows by itself. A long first preparation now shows about how many minutes are left.
+
+**It is not tested yet on a real 16 GB PC.** If it happens to you, please send us your logs.
+
+### The Experimental menu
+
+*From 0.1.5.* Settings, Experimental in the launcher holds features that are already in Porto but not proven yet. All are off until you turn them on, and they take effect at the next start:
+
+- fewer freezes on new effects (it was on by default before 0.1.5);
+- the two frame generation fixes for fast turns and fast driving;
+- the native render switch.
+
+After an update the launcher offers them once, and "Not now" is the default. If the game fails while one of them is on, the launcher says it may be the cause and offers to turn them off. **If you try them, please play a few sessions and then send us your logs:** that is how we learn whether they work.
 
 ### Intel processors
 
@@ -195,6 +224,10 @@ On an RX 9060 XT, in a first comparison, the slowest 1% of frames went from 26.9
 
 *From 0.1.4.* XeSS upscaling and XeSS frame generation are choices in the launcher and in F10, on any card that runs them. Intel's files come in the package. Neither is picked by itself. XeSS frame generation chosen while playing takes effect at the next start. This work is by [PedroHRamos](https://github.com/PedroHRamos) and [LightzzN0C0DE](https://github.com/LightzzN0C0DE), in part from other free software.
 
+### Interface on generated frames
+
+*From 0.1.5.* With DLSS frame generation and XeSS frame generation, the HUD, the map and the menus could look doubled or smeared in the generated pictures. Porto now gives the interface to the frame generator apart from the picture, so it stays sharp. FSR frame generation was already clean and works as before.
+
 ### Timing of generated frames
 
 Porto gives every generated frame its own moment, the first one too, and takes the pace from the last nine frames, hitches left out.
@@ -225,13 +258,15 @@ Porto does not load the mods in a `mods` folder by itself. The launcher has no o
 
 Porto's own options have a page of their own in the F10 menu. They take effect at the next start.
 
+*From 0.1.5,* the untested rows and the developer controls are gone from F10; your saved choices stay. AMD Anti-Lag 2 had two rows and now has one, under Picture, and your choice is moved there when you update. DittoSR and MVFG were removed: if one was chosen, Porto uses the default instead, and you can pick DLSS, FSR or XeSS in the launcher or in F10.
+
 ### The performance panel's size
 
 The panel size setting changes the larger F9 panel too, not only the small one.
 
 ## Native rendering, experimental
 
-*From 0.1.4,* its switch in the launcher says WIP instead of BETA, because it is still being built.
+*From 0.1.4,* its switch in the launcher says WIP instead of BETA, because it is still being built. *From 0.1.5,* the switch is in Settings, Experimental.
 
 The game's graphics commands go through a translation, which is from the software Porto builds on. With **Native render** on, Porto sends part of them to the card with its own code. Each part went in only after the calls we sampled gave the same result as the translation's, byte for byte.
 
