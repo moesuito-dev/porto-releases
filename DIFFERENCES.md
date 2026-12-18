@@ -12,10 +12,12 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 | [Old shaders cleared](#old-shaders-are-cleared) | Frees the space of shaders no version uses any more | 0.1.1 | Yes |
 | [New card or new PC](#new-card-or-new-pc) | The launcher offers the best settings again when your hardware changed | 0.1.5 | Yes |
 | [Next-start options](#options-for-the-next-start-in-the-launcher) | Language, HDR, the weather fix, streaming and more, in the launcher | 0.1.5 | Yes |
+| [Resolution that fits](#a-resolution-that-fits-the-desktop) | The game does not open larger than your Windows desktop | 0.1.6 | Yes |
 | [Skip the opening film](#skip-the-opening-film) | The game starts without its opening film | 0.1.4 | No |
 | [First entry on AMD](#first-entry-into-the-world-on-amd) | A step that avoids one way the card can stop | 0.1.0 | Yes, AMD only |
 | [Second data cache](#a-second-cache-of-unpacked-data) | Keeps more unpacked game data on the disk | 0.1.0 | Yes |
 | [Less processor work per frame](#less-processor-work-per-frame) | Six optimizations from the software Porto builds on | 0.1.0 | Yes |
+| [Less card work on NVIDIA](#less-card-work-on-nvidia) | Three changes to how the card's memory is used, and a lighter DLSS on RTX 20 and 30 | 0.1.6 | Yes, NVIDIA only |
 | [Saves on a hard disk](#saves-on-a-hard-disk) | The game does not wait for the disk to write a save | 0.1.1 | Yes, hard disks only |
 | [Small cards](#small-cards) | Keeps textures from going missing for lack of memory | 0.1.1 | Yes, cards under 10 GB |
 | [Autosaves on small cards](#autosaves-on-small-cards) | The card's memory and the PC's are counted apart | 0.1.2 | Yes, cards under 10 GB |
@@ -72,6 +74,10 @@ The launcher looks for a new version when it opens, and checks the size and SHA-
 
 *From 0.1.5.* Language, HDR, the weather fix, streaming and card limits, DualSense, the performance panel and more are now in the launcher's Settings. They take effect at the next start.
 
+### A resolution that fits the desktop
+
+*From 0.1.6.* A game larger than the monitor, such as 4K on a 1440p screen, could lose FreeSync or G-SYNC and get an uneven frame time. The launcher opens it at the largest size that fits the Windows desktop, says so under the option, and keeps your choice saved. For AMD VSR or NVIDIA DSR, raise the Windows resolution first. It has not been tried on ultrawide or vertical monitors yet.
+
 ### Skip the opening film
 
 *From 0.1.4.* An option in the launcher's Settings, off by default. When it is on, the game starts without its opening film. Other videos still play.
@@ -99,6 +105,12 @@ It took 9 to 11 GB in our tests, and the first load fills it. From 0.1.1 it writ
 These are six optimizations from the software Porto builds on, written by one of its contributors and not by us. They were proposed there and not taken in, apart from its own version of one part.
 
 On an RX 9060 XT at 1440p, the time to prepare each frame went from 3.7 to 2.5 ms. **The frame rate did not change beyond noise.** This was measured on an older version, and not again since.
+
+### Less card work on NVIDIA
+
+*From 0.1.6.* Small pieces of game data share larger blocks of the card's memory, one large area of the game is written straight to the card, and images the game throws away are cleared instead of overwritten. On an RTX 3060 Laptop, in one scene, the frame rate went from 19.8 to 21.1. On an RX 9060 XT the difference was within noise, so on AMD they are off and wait in [Experimental](#the-experimental-menu).
+
+RTX 20 and 30 cards also get the DLSS model that costs them less: on the same RTX 3060, about 1.5 ms per frame instead of 3.
 
 ### Saves on a hard disk
 
@@ -143,6 +155,7 @@ Since 0.1.5 it is off by default and is switched on in [Experimental](#the-exper
 - fewer freezes on new effects (it was on by default before 0.1.5);
 - the two frame generation fixes for fast turns and fast driving;
 - the native render switch.
+- from 0.1.6, nine more: for full cards, for PCs with little memory or few cores, for file reads and for AMD cards.
 
 After an update the launcher offers them once, and "Not now" is the default. If the game fails while one of them is on, the launcher says it may be the cause and offers to turn them off. **If you try them, please play a few sessions and then send us your logs:** that is how we learn whether they work.
 
