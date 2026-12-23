@@ -11,18 +11,22 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 | [Updates](#updates-in-the-launcher) | Found by the launcher, installed when you press Update | 0.1.0 | Yes |
 | [Old shaders cleared](#old-shaders-are-cleared) | Frees the space of shaders no version uses any more | 0.1.1 | Yes |
 | [New card or new PC](#new-card-or-new-pc) | The launcher offers the best settings again when your hardware changed | 0.1.5 | Yes |
-| [Next-start options](#options-for-the-next-start-in-the-launcher) | Language, HDR, the weather fix, streaming and more, in the launcher | 0.1.5 | Yes |
+| [Next-start options](#options-for-the-next-start-in-the-launcher) | Language, HDR, the weather fix and more, in the launcher | 0.1.5 | Yes |
+| [Shaders prepared first](#shaders-prepared-before-the-game) | The launcher can prepare the shaders before the game opens | 0.1.7 | Offered, you choose |
 | [Resolution that fits](#a-resolution-that-fits-the-desktop) | The game does not open larger than your Windows desktop | 0.1.6 | Yes |
 | [Skip the opening film](#skip-the-opening-film) | The game starts without its opening film | 0.1.4 | No |
 | [First entry on AMD](#first-entry-into-the-world-on-amd) | A step that avoids one way the card can stop | 0.1.0 | Yes, AMD only |
 | [Second data cache](#a-second-cache-of-unpacked-data) | Keeps more unpacked game data on the disk | 0.1.0 | Yes |
 | [Less processor work per frame](#less-processor-work-per-frame) | Six optimizations from the software Porto builds on | 0.1.0 | Yes |
-| [Less card work on NVIDIA](#less-card-work-on-nvidia) | Three changes to how the card's memory is used, and a lighter DLSS on RTX 20 and 30 | 0.1.6 | Yes, NVIDIA only |
+| [A new shader translator](#a-new-shader-translator) | Makes lighter shaders for the card | 0.1.7 | Yes |
+| [Processor work better shared](#processor-work-better-shared) | The longest parts of a frame start first, with less waiting between them | 0.1.7 | Yes |
+| [Less card work](#less-card-work) | Three changes to how the card's memory is used, and a lighter DLSS on RTX 20 and 30 | 0.1.6 | Yes, on every card since 0.1.7 |
 | [Saves on a hard disk](#saves-on-a-hard-disk) | The game does not wait for the disk to write a save | 0.1.1 | Yes, hard disks only |
 | [Small cards](#small-cards) | Keeps textures from going missing for lack of memory | 0.1.1 | Yes, cards under 10 GB |
 | [Autosaves on small cards](#autosaves-on-small-cards) | The card's memory and the PC's are counted apart | 0.1.2 | Yes, cards under 10 GB |
 | [Room for a load](#room-for-a-load-on-small-cards) | The game no longer closes when a load needs more memory | 0.1.2 | Yes, cards under 10 GB |
-| [Fewer freezes on new effects](#fewer-freezes-on-new-effects) | The game does not wait for most new effects to get ready | 0.1.2 | No, since 0.1.5; in Experimental |
+| [Upscaler changes on small cards](#upscaler-changes-on-small-cards) | A change while you play uses the same memory again | 0.1.7 | Yes, cards under 10 GB |
+| [Fewer freezes on new effects](#fewer-freezes-on-new-effects) | The game does not wait for most new effects to get ready | 0.1.2 | Yes; a second part is a choice on RX 6000 |
 | [One restart on 16 GB PCs](#one-restart-instead-of-a-crash-on-16-gb-pcs) | The game is reopened once, by itself, when memory is about to run out | 0.1.5 | Yes |
 | [Experimental menu](#the-experimental-menu) | Features that are in Porto but not proven yet, off until you turn them on | 0.1.5 | No |
 | [Intel processors](#intel-processors) | The instructions they lack are replaced once | 0.1.2 | Yes, where they are missing |
@@ -35,15 +39,21 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 | [V-Sync](#v-sync) | One option that fits your display and your FPS limit | 0.1.3 | No |
 | [DLSS frame generation](#dlss-frame-generation-on-nvidia) | NVIDIA's own generator on RTX 40 and 50, and on RTX 30 through DLSS INT8 | 0.1.4 | Yes, NVIDIA only, when frame generation is on |
 | [AMD's pacing on RX 9000](#fsr-frame-generation-paced-by-amd-on-rx-9000) | FSR 4 frame generation shown and paced by AMD's driver | 0.1.4 | Yes, RX 9000 only |
+| [Changes while you play](#xess-fsr-and-dlss-changed-while-you-play) | XeSS, FSR and DLSS change without closing the game | 0.1.7 | Yes |
+| [FSR 4 and FSR 3](#fsr-4-and-fsr-3-apart) | Two separate choices, and only what your PC can run is listed | 0.1.7 | Yes |
+| [DLSS model](#the-dlss-model) | Automatic, K, M, L or J | 0.1.7 | Automatic, NVIDIA only |
 | [Intel XeSS](#intel-xess) | XeSS upscaling and XeSS frame generation, on any card that runs them | 0.1.4 | No, a choice |
+| [MVFG](#mvfg-experimental) | A frame generator for any card, up to 4x, not tested | 0.1.7 | No, in Experimental |
 | [Interface on generated frames](#interface-on-generated-frames) | The HUD, map and menus reach the frame generator apart from the picture | 0.1.5 | Yes, DLSS and XeSS frame generation |
 | [Frame generation timing](#timing-of-generated-frames) | Every generated frame waits for its own moment | 0.1.0 | Yes |
-| [FPS limit](#the-fps-limit-counts-generated-frames) | Counts generated frames too | 0.1.0 | Yes |
+| [FPS limit](#the-fps-limit-counts-generated-frames) | Counts generated frames too, and goes from 60 to 240 one by one | 0.1.0 | Yes |
 | [Fast turns and fast driving](#fast-turns-and-fast-driving) | Skips generated frames that would smear | 0.1.0 | No, in Experimental since 0.1.5 |
 | [Tighter isolation](#tighter-isolation) | No HTTP at all, and the game never sees your PC's name | 0.1.0 | Yes |
 | [Mods](#mods-are-off) | Not loaded unless you ask | 0.1.0 | Yes |
-| [Porto page in F10](#the-porto-page-in-f10) | Porto's own options in one place, with the untested rows and developer controls removed | 0.1.0 | Yes |
-| [Performance panel size](#the-performance-panels-size) | The larger F9 panel can be resized too | 0.1.0 | Only if you change the size |
+| [F10 menu](#the-f10-menu) | A new menu over the whole screen, with sliders | 0.1.7 | Yes |
+| [F9 panel](#the-f9-panel) | A new look, the processor's time and what limits the game | 0.1.7 | When you open it |
+| [Shader notice](#a-small-shader-notice) | A small notice in the corner while shaders load | 0.1.7 | Yes |
+| [Performance panel size](#the-performance-panels-size) | The complete F9 panel can be resized too | 0.1.0 | Only if you change the size |
 | [Native rendering](#native-rendering-experimental) | Part of the frame drawn by Porto's own code | 0.1.0 | No, a work in progress |
 
 ## Launcher and set-up
@@ -52,7 +62,7 @@ Where a part is not ours, its text says that it comes from the software Porto bu
 
 You choose the game's folder in a window and press Play.
 
-The launcher can copy the saves of an earlier compatible install. Porto always makes its own cache: from 0.1.1 it no longer uses another program's. On NVIDIA cards, the set-up also makes the one driver change the game needs, and Windows asks you first. **Save logs** makes one file small enough for Discord.
+The launcher can copy the saves of an earlier compatible install. Porto always makes its own cache: from 0.1.1 it no longer uses another program's. On NVIDIA cards, the set-up also makes the one driver change the game needs, and Windows asks you first. **Save logs** makes one file small enough for Discord. *From 0.1.7,* the settings are in tabs.
 
 ### First settings before the first start
 
@@ -72,7 +82,19 @@ The launcher looks for a new version when it opens, and checks the size and SHA-
 
 ### Options for the next start in the launcher
 
-*From 0.1.5.* Language, HDR, the weather fix, streaming and card limits, DualSense, the performance panel and more are now in the launcher's Settings. They take effect at the next start.
+*From 0.1.5.* Language, HDR, the weather fix, DualSense, the performance panel and more are now in the launcher's Settings. They take effect at the next start.
+
+*From 0.1.7,* the streaming and card memory limits are no longer among them: Porto picks them for your card. If you had set one there, the update puts it back to automatic, once.
+
+### Shaders prepared before the game
+
+*From 0.1.7.* Shaders are the small programs the card uses to draw, and each card and driver needs its own. The launcher offers to prepare them before the game opens, so that you do not wait for them at the game's menu. It shows the time left, and you can pause and go on later, or play right away.
+
+Porto comes with a list of the shaders to prepare, and adds those your own game has used. The list has codes and numbers only, nothing of the game's. Most of the work on it is by [LightzzN0C0DE](https://github.com/LightzzN0C0DE).
+
+Preparing all of them took 22 minutes on a PC with an RX 9060 XT and a Ryzen 7 5700X. On a laptop with an RTX 3060 we estimate 20 to 30.
+
+**Save logs** also takes the shaders your PC has met that Porto's list lacks, as codes only. If you send us the file, saved with the game closed, a later version can prepare more shaders for everybody.
 
 ### A resolution that fits the desktop
 
@@ -106,9 +128,21 @@ These are six optimizations from the software Porto builds on, written by one of
 
 On an RX 9060 XT at 1440p, the time to prepare each frame went from 3.7 to 2.5 ms. **The frame rate did not change beyond noise.** This was measured on an older version, and not again since.
 
-### Less card work on NVIDIA
+### A new shader translator
 
-*From 0.1.6.* Small pieces of game data share larger blocks of the card's memory, one large area of the game is written straight to the card, and images the game throws away are cleared instead of overwritten. On an RTX 3060 Laptop, in one scene, the frame rate went from 19.8 to 21.1. On an RX 9060 XT the difference was within noise, so on AMD they are off and wait in [Experimental](#the-experimental-menu).
+*From 0.1.7.* The game's shaders are made for the console, and have to be translated for your card. Porto now uses another translator, which makes lighter ones. It is from the software Porto builds on, and is the work of its authors. A shader it cannot make is made by the one Porto had before.
+
+The old shaders do not work with it, so **all of them are prepared again, once**, after the update to 0.1.7.
+
+Together with the next part, on an RX 9060 XT and a Ryzen 7 5700X, the game ran 19% faster than 0.1.6 in a light street and 26% faster in a heavy one. On a laptop with an RTX 3060 it was 15 to 20% faster in our test scene. Your gain depends on the processor, the card and the place in the game. Nobody has tried it on an Intel card.
+
+### Processor work better shared
+
+*From 0.1.7.* The processor prepares each frame in many parts, on several threads. Porto now starts the longest parts first, makes the threads wait less for each other, and looks fewer things up twice. The gain is in the figures above. On processors with 6 cores or fewer, one piece of it stays off, because we have not measured it there.
+
+### Less card work
+
+*From 0.1.6.* Small pieces of game data share larger blocks of the card's memory, one large area of the game is written straight to the card, and images the game throws away are cleared instead of overwritten. On an RTX 3060 Laptop, in one scene, the frame rate went from 19.8 to 21.1. On an RX 9060 XT the difference was within noise. They came on for NVIDIA cards only; from 0.1.7 they are on for every card, after about 50 hours of play on that RX 9060 XT. They have not been tried on Intel cards.
 
 RTX 20 and 30 cards also get the DLSS model that costs them less: on the same RTX 3060, about 1.5 ms per frame instead of 3.
 
@@ -126,7 +160,7 @@ On cards under 10 GB the game ran out of its texture memory: roads, faces and li
 
 Porto now counts the two apart, each against a limit of its own: the card's is 1,600 MB, in place of one limit of 2,400 MB of which about 1,590 MB were on the card. On a laptop RTX 3060 6 GB, there were 3 autosaves in 4 minutes with it and none without. On that laptop, whether it costs frame rate is not proven yet. If an autosave is ever skipped, the log now says so.
 
-A limit you set by hand, and cards of 10 GB and more, stay as they were.
+Cards of 10 GB and more stay as they were.
 
 ### Room for a load on small cards
 
@@ -134,13 +168,17 @@ A limit you set by hand, and cards of 10 GB and more, stay as they were.
 
 On a laptop RTX 3060 6 GB with the limit made small on purpose, the world loaded in none of 2 starts without it and in 4 of 5 with it. It has not been shown in normal play. While the limit is up, a 6 GB card can go past its memory, with slow frames for some seconds.
 
+### Upscaler changes on small cards
+
+*From 0.1.7.* On cards under 10 GB, the game's images share one block of the card's memory. When the upscaler or its mode changes, the game makes those images again, and each time the old block, about 0.5 GB, could stay behind. On a laptop RTX 3060 6 GB, a few changes in a row while testing 0.1.7 left the game at 2 FPS. Porto now uses the same block again where the new images fit, and gives the old one back once nothing needs it. In our last test on that laptop, the changes no longer did this.
+
 ### Fewer freezes on new effects
 
 *From 0.1.2.* The first time something new is drawn, such as an effect, the card has to get it ready, and the game would wait for that: a freeze. Porto draws the frame without it and shows it once it is ready, so something may appear a moment late. Some things still wait, because leaving them out would look wrong, so some freezes remain, on hair and some lights for example.
 
 With the preparation made 300 ms slower on purpose, 99% of frames took less than 99 ms on a street, against 360 ms without it, and less than 65 ms on a balcony, against 319. That is not normal play, and a real first session has not been measured. In one warm run each, the frame rate was the same: 25.5 FPS off, 25.9 on.
 
-Since 0.1.5 it is off by default and is switched on in [Experimental](#the-experimental-menu). If you have it on and notice things appearing late, turn it off there. It takes effect at the next start.
+A second part does the same for hair, mirrors and more of the picture. It came in 0.1.5 as a choice in [Experimental](#the-experimental-menu), and from 0.1.7 it is always on, except on RX 6000 cards. There it stays a choice, because some players with an RX 6600 had trouble.
 
 ### One restart instead of a crash on 16 GB PCs
 
@@ -150,14 +188,19 @@ Since 0.1.5 it is off by default and is switched on in [Experimental](#the-exper
 
 ### The Experimental menu
 
-*From 0.1.5.* Settings, Experimental in the launcher holds features that are already in Porto but not proven yet. All are off until you turn them on, and they take effect at the next start:
+*From 0.1.5.* Settings, Experimental in the launcher holds features that are already in Porto but not proven yet. All are off until you turn them on, and they take effect at the next start. You only see the ones that are for your PC:
 
-- fewer freezes on new effects (it was on by default before 0.1.5);
-- the two frame generation fixes for fast turns and fast driving;
-- the native render switch.
-- from 0.1.6, nine more: for full cards, for PCs with little memory or few cores, for file reads and for AMD cards.
+- the second part of [fewer freezes on new effects](#fewer-freezes-on-new-effects), on RX 6000 cards;
+- the two frame generation fixes for [fast turns and fast driving](#fast-turns-and-fast-driving);
+- [MVFG](#mvfg-experimental), from 0.1.7;
+- XeSS MFG Unlocker, from 0.1.7: [XeSS at 3x and 4x](#intel-xess) with other people's tools;
+- the [native render](#native-rendering-experimental) switch;
+- four from 0.1.6: for full cards, for PCs with little memory, for PCs with few cores, and a safer crash handler on Intel processors;
+- AMD crash protection, from 0.1.7: it may keep the game from closing as you enter the world. On an RX 9060 XT it worked 8 times out of 8, with a crash we caused ourselves. We do not know whether it prevents the one some players have.
 
-After an update the launcher offers them once, and "Not now" is the default. If the game fails while one of them is on, the launcher says it may be the cause and offers to turn them off. **If you try them, please play a few sessions and then send us your logs:** that is how we learn whether they work.
+From 0.1.7, six options have left this page and are always on, on the cards they are for: the second part of fewer freezes, the three of [less card work](#less-card-work), trying again when a game file cannot be read, and keeping 1 GB of low memory free on AMD.
+
+After an update the launcher offers most of the new ones once, and "Not now" is the default. If the game fails while one of them is on, the launcher says it may be the cause and offers to turn them off. **If you try them, please play a few sessions and then send us your logs:** that is how we learn whether they work.
 
 ### Intel processors
 
@@ -209,37 +252,67 @@ Each controller reaches the game once. If a program such as DS4Windows, BetterJo
 
 ### V-Sync
 
-*From 0.1.3.* An option in the launcher and on the Porto page of F10, off by default. It stops the picture from tearing. From your display's refresh rate and the FPS limit, Porto works out how many refreshes each picture stays: with a limit of 30, that is 2 on a 60 Hz display and 4 on a 120 Hz one. The older "Sync interval" setting does not do this: it only changes the frame rate, and only without a limit.
+*From 0.1.3.* An option in the launcher and in F10, under Frames, off by default. It stops the picture from tearing. From your display's refresh rate and the FPS limit, Porto works out how many refreshes each picture stays: with a limit of 30, that is 2 on a 60 Hz display and 4 on a 120 Hz one.
 
 The pace is even while your PC reaches the limit and the limit divides the refresh. F10 tells you when it does not, and which limits do. On a 60 Hz laptop, in the game's menu with a limit of 30, every picture stayed exactly 2 refreshes. A street held at 30 has not been measured.
 
 Controls answer a little later: in that menu a picture took about 7 ms to reach the screen, against 1.5 to 3 ms without it. It does not work with NVIDIA Streamline's frame generation. It is built on work by [GabrielAndrade419](https://github.com/GabrielAndrade419).
 
-## Frame generation
+*From 0.1.7,* turning it on or off with XeSS frame generation should no longer close the game.
 
-The generators are not ours. FSR's comes with the software Porto builds on; DLSS's and XeSS's are NVIDIA's and Intel's, and Porto connects them to the game, in part with code from other free software. Porto also changes when their frames are shown.
+## Upscaling and frame generation
+
+The generators are not ours. FSR's and MVFG come with the software Porto builds on; DLSS's and XeSS's are NVIDIA's and Intel's, and Porto connects them to the game, in part with code from other free software. Porto also changes when their frames are shown.
+
+### XeSS, FSR and DLSS changed while you play
+
+*From 0.1.7.* In F10 you can change the upscaler and the frame generator without closing the game. The picture stops for a moment: 1 to 4 seconds on a laptop with an RTX 3060. If a change waits for the next start, F10 says "On restart" beside it.
+
+DLSS frame generation is the exception. To turn it on for the first time, choose DLSS and the number of frames in the launcher before you open the game. While it is on, a change of upscaler, mode or DLSS model waits for the next start.
+
+We tried this on an RX 9060 XT and on that RTX 3060. Nobody has tried it on an Intel card.
+
+### FSR 4 and FSR 3 apart
+
+*From 0.1.7.* FSR 4 and FSR 3 are two choices. FSR 4 looks better and costs the card more; it is listed only where AMD's files offer it for your card and driver. The list, in F10 and in the launcher, has only the upscalers your PC can run, and each one keeps its own mode and sharpness.
+
+### The DLSS model
+
+*From 0.1.7.* On NVIDIA cards, with DLSS as the upscaler, you can choose the model it uses: automatic, K, M, L or J, in F10 while you play or in the launcher. M and L are sharper and steadier and cost more, much more on RTX 20 and 30. K is lighter, and J is like K with a little less ghosting and more flicker. Automatic goes by your card: K on RTX 20 and 30, M on the others.
 
 ### DLSS frame generation on NVIDIA
 
 *From 0.1.4.* On RTX 40 and 50 cards, Porto uses NVIDIA's own frame generation, through NVIDIA Streamline, with more than one generated frame per picture where the card allows it. NVIDIA leaves RTX 30 cards out; on them it runs through DLSS INT8, which comes in the package. On RTX 20 cards it has not been tried.
 
-It is chosen by itself when frame generation is on as the game starts. If you turn frame generation on in F10 while playing, Porto asks you to restart the game once. Other cards keep FSR frame generation. You can turn it off in F10, Frames, Generation.
+It is chosen by itself when frame generation is on as the game starts. If you turn it on in F10 while playing, it waits for the next start. Other cards keep FSR frame generation. You can turn it off in F10, Frames, Generation.
 
-**It is new and we have tried it on few cards.** Please tell us how yours does.
+*From 0.1.7,* on RTX 40 cards, a tool called MFG Unlocker, from the software Porto builds on, is on by default and allows more than 2x. **We have not tested it on any RTX 40.** If it causes trouble, turn off "MFG Unlocker" in F10, under Frames, and restart the game.
+
+**We have tried DLSS frame generation on few cards.** Please tell us how yours does.
 
 ### FSR frame generation paced by AMD on RX 9000
 
 *From 0.1.4.* With FSR 4 frame generation, AMD's own swap chain and driver now show and pace the generated frames, instead of Porto's timing below. This needs a card for which AMD offers FSR 4 frame generation: today, the RX 9000 series. Older AMD cards keep the pacing they had.
 
-On an RX 9060 XT, in a first comparison, the slowest 1% of frames went from 26.9 to 21.4 ms. It is on by itself; F10, Frames, Generation lets you go back to Porto's pacing, at the next start.
+On an RX 9060 XT, in a first comparison, the slowest 1% of frames went from 26.9 to 21.4 ms. It is on by itself.
 
 ### Intel XeSS
 
-*From 0.1.4.* XeSS upscaling and XeSS frame generation are choices in the launcher and in F10, on any card that runs them. Intel's files come in the package. Neither is picked by itself. XeSS frame generation chosen while playing takes effect at the next start. This work is by [PedroHRamos](https://github.com/PedroHRamos) and [LightzzN0C0DE](https://github.com/LightzzN0C0DE), in part from other free software.
+*From 0.1.4.* XeSS upscaling and XeSS frame generation are choices in the launcher and in F10, on any card that runs them. Intel's files come in the package. Neither is picked by itself. Since 0.1.7 both can also be chosen while you play. This work is by [PedroHRamos](https://github.com/PedroHRamos) and [LightzzN0C0DE](https://github.com/LightzzN0C0DE), in part from other free software.
+
+*From 0.1.7,* XeSS MFG Unlocker, in [Experimental](#the-experimental-menu), allows 3x and 4x on cards that are not Intel's. **We do not recommend it.** It downloads two tools that are not ours, OptiScaler and MFG-Unlocker, from their official pages, and only if you ask. The controls get much slower, the game may close, and Intel's licence does not allow this use. It was not tested on NVIDIA. You can remove it in the same place.
+
+### MVFG, experimental
+
+*From 0.1.7.* MVFG is a frame generator that runs on any card, at 2x, 3x and 4x. It is from the software Porto builds on. Porto removed it in 0.1.5 and brings it back as an option, off by default. Turn it on in the launcher, under Experimental, open the game again and choose MVFG as the frame generator.
+
+**It is not tested:** the picture may have faults. Please tell us how it does on your card.
 
 ### Interface on generated frames
 
 *From 0.1.5.* With DLSS frame generation and XeSS frame generation, the HUD, the map and the menus could look doubled or smeared in the generated pictures. Porto now gives the interface to the frame generator apart from the picture, so it stays sharp. FSR frame generation was already clean and works as before.
+
+*From 0.1.7,* the F9 and F10 panels are given apart too, so they no longer flicker with XeSS frame generation. On RTX 20 and 30, where DLSS INT8 still smeared the interface and the panels, they are now sharp. We tried that on an RTX 3060.
 
 ### Timing of generated frames
 
@@ -251,9 +324,13 @@ In our test with FSR 2x on an RX 9060 XT and a 120 Hz screen, the frame rate and
 
 With a limit of 60 and 2x, Porto shows at most 60 frames, 30 of them the game's own. This leaves time to show every generated frame. The cost is that a PC that could make more than 30 of its own won't, unless you raise the limit.
 
+*From 0.1.7,* this also holds with XeSS and DLSS frame generation, which were not counted before: at 90, the screen shows 90. If you already used a limit with one of them, Porto adjusts it once, so that the screen goes on showing the same. The limit never takes the game below 30 frames of its own because of generated ones: at 60 with 4x, the screen shows up to 120.
+
+The limit is now a slider, in F10 and in the launcher: 30, 40, any number from 60 to 240, one by one, and "Unlimited" at the end. The numbers between 40 and 60 are left out because some things in the game could run too fast there.
+
 ### Fast turns and fast driving
 
-At a low frame rate, generated frames can smear when the camera turns fast, or double the edges of the car at speed. Two options in F10 skip the generated frame in those moments. The driving one leaves no generated frames above about 50 km/h, if the game runs at 30. Both were tested with FSR on an RX 9070 XT.
+At a low frame rate, generated frames can smear when the camera turns fast, or double the edges of the car at speed. Two options in [Experimental](#the-experimental-menu) skip the generated frame in those moments. The driving one leaves no generated frames above about 50 km/h, if the game runs at 30. Both were tested with FSR on an RX 9070 XT.
 
 ## Privacy and safety
 
@@ -267,15 +344,32 @@ Porto does not load the mods in a `mods` folder by itself. The launcher has no o
 
 ## Menus
 
-### The Porto page in F10
+### The F10 menu
 
-Porto's own options have a page of their own in the F10 menu. They take effect at the next start.
+*From 0.1.7,* F10 is a new menu, for everybody. It fills the whole screen, ultrawide too, and has tabs for frames, picture, effects, camera, controls, HUD and actions. Porto's own options are among the others, no longer on a page of their own. Much of it is by [paodequeijo616](https://github.com/paodequeijo616).
 
-*From 0.1.5,* the untested rows and the developer controls are gone from F10; your saved choices stay. AMD Anti-Lag 2 had two rows and now has one, under Picture, and your choice is moved there when you update. DittoSR and MVFG were removed: if one was chosen, Porto uses the default instead, and you can pick DLSS, FSR or XeSS in the launcher or in F10.
+Numbers are sliders, such as the FPS limit, sharpness, field of view and mouse sensitivity. Each row shows the value in force instead of "default", and "On restart" appears only where a change waits for the next start.
+
+The untested rows and the developer controls have been gone from F10 since 0.1.5. DittoSR was removed then too: if it was chosen, Porto uses the default instead.
+
+### The F9 panel
+
+*From 0.1.7,* the performance panel has a new look, in two sizes: FPS only, or complete. The complete one shows:
+
+- the processor's time for a frame beside the graphics card's, each with its own line in the graph;
+- **Limited by:** what holds the game back, which is the graphics card, the processor, the FPS limit or V-Sync.
+
+While the FPS limit or V-Sync holds the game, the processor's time is a dash, because the figure is not right yet in that case.
+
+The frame rate counts generated frames again. From 0.1.4 to 0.1.6 it left some of them out, with XeSS for example, so the figure can now look higher. The counting changed, not the game's speed.
+
+### A small shader notice
+
+*From 0.1.7.* While shaders load or are prepared in the game, a small notice shows in the bottom left corner. You can turn it off in the launcher, under HUD. The large panel shows only when the game opens with no shaders prepared and has to wait for them.
 
 ### The performance panel's size
 
-The panel size setting changes the larger F9 panel too, not only the small one.
+The panel size setting, in the launcher under HUD, changes the complete F9 panel too, not only the small one.
 
 ## Native rendering, experimental
 
@@ -287,9 +381,9 @@ The game's graphics commands go through a translation, which is from the softwar
 
 ## What is not ours
 
-Almost everything else comes from the software Porto builds on, and is the work of its authors: running the game, the shaders, ray tracing, the upscalers and frame generators, sound, most of the controls, saves and most of the F10 menu. `NOTICE.txt` in every download names it, and from 0.1.4 `CREDITS.txt` names everyone whose work is in Porto.
+Almost everything else comes from the software Porto builds on, and is the work of its authors: running the game, the shaders, ray tracing, the upscalers and frame generators, sound, most of the controls, saves and most of the options in F10. `NOTICE.txt` in every download names it, and from 0.1.4 `CREDITS.txt` names everyone whose work is in Porto.
 
-Porto has one Windows build for every card, and no build for Linux. It does not look for OptiScaler by itself, and uses MFG Unlocker only if you place it in its folder yourself.
+Porto has one Windows build for every card, and no build for Linux. It does not look for OptiScaler by itself: it uses it only if you install [XeSS MFG Unlocker](#intel-xess).
 
 ## How this file is kept
 
